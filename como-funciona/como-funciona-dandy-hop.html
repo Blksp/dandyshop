@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Cómo funciona Dandy $hop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#fffaf0; --ink:#16130e; --muted:#6b6455; --line:#e8e1d3;
+  --accent:#f2b705; --accent-ink:#1a1400; --dark:#16130e; --dark-text:#fff8e6;
+  --chip:#f1ead9; --green:#137547; --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#12100c; --surface:#1c1913; --surface2:#221e15; --ink:#f5efe0; --muted:#a99f8a; --line:#332e22; --chip:#2a2519; --dark:#f2b705; --dark-text:#16130e; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+p{margin:0}
+
+/* HERO */
+.hero{padding:36px 0 28px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--dark);color:var(--dark-text);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.eyebrow i{width:8px;height:8px;background:var(--accent);border-radius:50%;display:block}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:900;margin:18px 0 14px;max-width:820px}
+.hero h1 em{font-style:normal;background:var(--accent);padding:0 8px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{font-size:19px;color:var(--muted);max-width:720px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:26px}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}}
+.process{background:var(--dark);color:var(--dark-text);border-radius:20px;padding:22px}
+.process h2{font-size:20px;margin-bottom:16px;color:var(--dark-text)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.num{flex:0 0 34px;width:34px;height:34px;min-width:34px;border-radius:50%;background:var(--accent);color:#16130e;font-family:"Archivo",sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;font-size:15px;padding:0}
+.steps strong{display:block;font-size:15px}
+.steps span{font-size:14px;opacity:.85;line-height:1.45;display:block}
+.notice{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.notice h3{font-size:17px;margin-bottom:8px}
+.notice p{color:var(--muted);font-size:15px}
+.notice .pay{margin-top:14px;background:var(--surface2);border:1px dashed #c9b96a;border-radius:12px;padding:12px 14px;font-size:14px}
+.notice .pay b{color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.btn.primary{background:var(--accent);color:#16130e;border-color:var(--accent)}
+.btn:hover{filter:brightness(.97)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.nav-inner{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.nav a:hover{border-color:var(--accent)}
+
+/* SECTIONS */
+main{padding:28px 0 10px}
+.section{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;margin-bottom:18px;scroll-margin-top:74px}
+.sec-head{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.sec-head-left{display:flex;gap:16px;align-items:flex-start}
+.icon{width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:var(--chip);display:grid;place-items:center;font-size:26px}
+.section h2{font-size:28px;font-weight:800}
+.tagline{color:var(--muted);margin-top:6px;max-width:640px;font-size:16px}
+.badge{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#eaf6ef;color:var(--green);padding:7px 10px;border-radius:999px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.badge{background:#173626;color:#8be0ae}}
+.sec-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;margin-top:20px}
+@media(max-width:760px){.sec-grid{grid-template-columns:1fr}}
+.sec-grid h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;color:var(--muted)}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:h}
+.how li{display:flex;gap:12px;font-size:15px}
+.how li::before{counter-increment:h;content:counter(h);flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:13px;font-weight:700;font-family:"Archivo";margin-top:1px}
+.how b{font-weight:700}
+.facts{background:var(--surface2);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.facts ul{margin:0;padding-left:18px;display:grid;gap:7px;font-size:14.5px}
+.facts ul li::marker{color:#b48a00}
+.highlight{margin-top:16px;border-left:4px solid var(--accent);background:color-mix(in srgb, var(--accent) 10%, var(--surface));padding:12px 14px;border-radius:0 12px 12px 0;font-size:14.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.mini{border:1px solid var(--line);border-radius:14px;padding:14px}
+.mini strong{display:block;margin-bottom:4px}
+.mini p{font-size:14px;color:var(--muted)}
+
+/* FAQ + FOOTER */
+.faq{padding:8px 0 6px}
+.faq h2{font-size:26px;margin-bottom:14px}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.faq-grid{grid-template-columns:1fr}}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.faq-item strong{display:block;margin-bottom:6px}
+.faq-item p{color:var(--muted);font-size:14.5px}
+footer{margin:26px 0 36px;background:var(--dark);color:var(--dark-text);border-radius:20px;padding:24px}
+footer h2{color:var(--dark-text);font-size:22px;margin-bottom:8px}
+footer p{opacity:.88;font-size:15px;max-width:640px}
+footer .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+footer .links a{background:rgba(255,255,255,.12);color:inherit;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.18)}
+@media(prefers-color-scheme:dark){footer .links a{background:rgba(0,0,0,.18);border-color:rgba(0,0,0,.2)}}
+.small{font-size:13px;color:var(--muted);text-align:center;padding:0 0 28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow"><i></i> Dandy $hop · Guía para clientes</span>
+    <h1>Cómo funciona <em>cada servicio</em> de Dandy $hop</h1>
+    <p class="lead">Una sola guía, sin vueltas: qué es cada línea, qué tienes que mandar, cómo pagas y qué recibes. Todo se confirma primero por WhatsApp — no pagas nada sin que te confirmen precio y disponibilidad.</p>
+
+    <div class="hero-grid">
+      <div class="process">
+        <h2>Así compras en todas las líneas</h2>
+        <ol class="steps">
+          <li><span class="num">1</span><div><strong>Elige tu línea y escríbenos</strong><span>Por WhatsApp o Telegram @DANDY2777 y @dandybackup. Dime qué servicio quieres.</span></div></li>
+          <li><span class="num">2</span><div><strong>Confirmamos disponibilidad y precio</strong><span>Todos los productos dicen “consultar disponibilidad”. Te confirmamos el total exacto antes de pagar.</span></div></li>
+          <li><span class="num">3</span><div><strong>Pagas por SPEI</strong><span>Transferencia a la cuenta oficial. Te pasamos los datos ya que esté confirmado tu pedido.</span></div></li>
+          <li><span class="num">4</span><div><strong>Recibes tu servicio</strong><span>Lo digital se entrega en minutos. Lo físico se envía o se entrega según tu zona.</span></div></li>
+        </ol>
+      </div>
+      <div class="notice">
+        <h3>Antes de pagar, ten esto claro</h3>
+        <p>El orden siempre es el mismo: primero se confirma, luego se paga. Si algo no está disponible, te lo decimos antes, no después de tu transferencia.</p>
+        <div class="pay"><b>Pago oficial:</b> SPEI a la cuenta oficial a nombre de <b>Daniel Guerra</b>, CLABE <b>646180401645481161</b>. No uses otra cuenta ni otro nombre.</div>
+        <div class="cta-row">
+          <a class="btn primary" href="https://blksp.github.io/dandyshop/" target="_blank" rel="noopener">Ver catálogo general ↗</a>
+          <a class="btn" href="https://blksp.github.io/dandyshopedp" target="_blank" rel="noopener">Ver catálogo de perfumes ↗</a>
+        </div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<nav class="nav"><div class="wrap nav-inner">
+  <a href="#smartfit">💪 SmartFit</a><a href="#streaming">📺 Streaming</a><a href="#perfumes">✨ Perfumes</a><a href="#mercadolibre">🛒 Mercado Libre 25%</a><a href="#recargas">📱 Recargas</a><a href="#digitales">🎮 Servicios digitales</a><a href="#rifas">🎟️ Rifas</a><a href="#viajes">✈️ Viajes y más</a><a href="#faq">❓ Dudas</a>
+</div></nav>
+
+<div class="wrap"><main>
+
+  <!-- SMARTFIT -->
+  <section class="section" id="smartfit">
+    <div class="sec-head"><div class="sec-head-left"><div class="icon">💪</div><div><h2>SmartFit</h2><p class="tagline">Tu Plan Black mensual a precio Dandy, y regularización de adeudos si ya debes en el gym.</p></div></div><span class="badge">Línea principal</span></div>
+    <div class="highlight"><strong>Precio actual:</strong> Plan Black a <strong>$349 al mes</strong>. El precio oficial es $599 al mes, así que pagas $250 menos — alrededor de 42% menos. La regularización de adeudos se trabaja al 50%.</div>
+    <div class="sec-grid">
+      <div><h3>Cómo funciona</h3><ol class="how">
+        <li><span><b>Escríbenos por WhatsApp</b> y dinos si es alta nueva o si ya tienes adeudo.</span></li>
+        <li><span><b>Te confirmamos el total.</b> Si es adeudo, primero se revisa cuánto debes para aplicar el 50%.</span></li>
+        <li><span><b>Pagas por SPEI</b> a la cuenta oficial, ya con el monto confirmado.</span></li>
+        <li><span><b>Se gestiona tu plan</b> y te avisamos cuando ya quedó activo o regularizado.</span></li>
+      </ol></div>
+      <div><h3>Qué necesitas saber</h3><div class="facts"><ul>
+        <li>Es Plan Black, el plan más completo de SmartFit.</li>
+        <li>No pagues el precio oficial sin antes cotizar aquí.</li>
+        <li>Si tienes adeudo, no asumas el monto: se revisa tu caso primero.</li>
+        <li>Precio y disponibilidad se confirman al momento de pedirlo.</li>
+      </ul></div></div>
+    </div>
+  </section>
+
+  <!-- STREAMING -->
+  <section class="section" id="streaming">
+    <div class="sec-head"><div class="sec-head-left"><div class="icon">📺</div><div><h2>Streaming y combos</h2><p class="tagline">42 líneas de streaming entre cuentas compartidas y completas. Tú eliges cómo quieres verlo.</p></div></div><span class="badge">Entrega en minutos</span></div>
+    <div class="two">
+      <div class="mini"><strong>Cuenta compartida</strong><p>Un perfil para ti dentro de una cuenta. Es la opción más económica para ver una plataforma.</p></div>
+      <div class="mini"><strong>Cuenta completa</strong><p>La cuenta es para ti, con tus perfiles. Ideal si la compartes en casa o quieres control total.</p></div>
+    </div>
+    <div class="sec-grid">
+      <div><h3>Cómo funciona</h3><ol class="how">
+        <li><span><b>Elige plataforma y tipo:</b> compartida o completa, y por cuánto tiempo.</span></li>
+        <li><span><b>Arma combo si quieres:</b> al llevar 2 o 3 plataformas, aplica hasta 20% de descuento sobre el combo.</span></li>
+        <li><span><b>Confirmamos disponibilidad y total</b> por WhatsApp antes de pagar.</span></li>
+        <li><span><b>Pagas por SPEI y recibes tus datos de acceso</b> en minutos.</span></li>
+      </ol></div>
+      <div><h3>Qué recibes</h3><div class="facts"><ul>
+        <li>Datos de acceso listos para entrar y ver.</li>
+        <li>Indicaciones de en qué perfil entrar, si es compartida.</li>
+        <li>Atención por WhatsApp si algo no te deja entrar.</li>
+        <li>Renovación avisando por el mismo chat, sin buscar a otro vendedor.</li>
+      </ul></div></div>
+    </div>
+  </section>
+
+  <!-- PERFUMES -->
+  <section class="section" id="perfumes">
+    <div class="sec-head"><div class="sec-head-left"><div class="icon">✨</div><div><h2>Perfumes originales</h2><p class="tagline">Tu firma no se dice, se huele. Fragancias 100% originales y selladas: árabes, de diseñador y de nicho.</p></div></div><span class="badge">113 fragancias</span></div>
+    <div class="sec-grid">
+      <div><h3>Cómo funciona</h3><ol class="how">
+        <li><span><b>Elige en el catálogo</b> o pide asesoría olfativa: dinos si lo quieres fresco, dulce, amaderado, para diario o para ocasión especial.</span></li>
+        <li><span><b>Confirmamos existencia.</b> Algunas fragancias están en últimas piezas, por eso se confirma antes de pagar.</span></li>
+        <li><span><b>Pagas por SPEI</b> ya con tu pedido apartado.</span></li>
+        <li><span><b>Recibes tu perfume sellado,</b> listo para abrirlo tú.</span></li>
+      </ol></div>
+      <div><h3>Entrega y experiencia</h3><div class="facts"><ul>
+        <li>Duración aproximada de 8 a 10 horas en piel.</li>
+        <li>Huehuetán y Villa Comaltitlán: entrega inmediata local.</li>
+        <li>Resto del país: envío en 24/48 h por Estafeta o DHL.</li>
+        <li>Envío nacional gratis en compras desde $1,999; si no, $199.</li>
+        <li>Asesoría para elegir según tu estilo, no solo por la marca.</li>
+      </ul></div></div>
+    </div>
+    <div class="highlight">¿No sabes cuál elegir? Mándanos por WhatsApp qué aromas te gustan o para qué ocasión lo quieres y te recomendamos opciones del catálogo real, con existencia confirmada.</div>
+  </section>
+
+  <!-- MERCADO LIBRE -->
+  <section class="section" id="mercadolibre">
+    <div class="sec-head"><div class="sec-head-left"><div class="icon">🛒</div><div><h2>Mercado Libre — 25% en carritos Full</h2><p class="tagline">Si tu carrito es Full y suma más de $4,000, puedes pagar 25% menos a través de Dandy $hop. Tú solo mandas el link.</p></div></div><span class="badge">Carritos +$4,000</span></div>
+    <div class="sec-grid">
+      <div><h3>Cómo funciona</h3><ol class="how">
+        <li><span><b>Arma tu carrito en Mercado Libre</b> como normalmente lo harías.</span></li>
+        <li><span><b>Revisa dos condiciones:</b> que los productos sean <b>Full</b> y que el total sea <b>mayor a $4,000 MXN</b>.</span></li>
+        <li><span><b>Mándanos el link</b> del producto o del carrito por WhatsApp. No necesitas mandar tu contraseña ni entrar a tu cuenta por ti.</span></li>
+        <li><span><b>Te confirmamos si aplica y el total ya con el 25%</b> aplicado.</span></li>
+        <li><span><b>Pagas por SPEI</b> y se procede con tu compra según lo confirmado.</span></li>
+      </ol></div>
+      <div><h3>Condiciones claras</h3><div class="facts"><ul>
+        <li>Solo carritos con envío <b>Full</b>.</li>
+        <li>Solo totales <b>mayores a $4,000 MXN</b>.</li>
+        <li>El descuento es de <b>25%</b> sobre lo confirmado.</li>
+        <li>Si un producto no es Full o el carrito no llega al mínimo, te lo decimos antes de pagar.</li>
+      </ul></div></div>
+    </div>
+  </section>
+
+  <!-- RECARGAS -->
+  <section class="section" id="recargas">
+    <div class="sec-head"><div class="sec-head-left"><div class="icon">📱</div><div><h2>Recargas y paquetes Telcel / BAIT</h2><p class="tagline">Saldo y paquetes sin salir a buscar una tienda. Lo pides por WhatsApp y queda en minutos.</p></div></div><span class="badge">En minutos</span></div>
+    <div class="sec-grid">
+      <div><h3>Cómo funciona</h3><ol class="how">
+        <li><span><b>Manda tu número, compañía y monto o paquete</b> que quieres: Telcel o BAIT.</span></li>
+        <li><span><b>Confirma que el número esté bien escrito.</b> Este paso evita recargar otro número.</span></li>
+        <li><span><b>Te confirmamos el total y pagas por SPEI.</b></span></li>
+        <li><span><b>Se aplica tu recarga o paquete</b> y te avisamos cuando ya quedó.</span></li>
+      </ol></div>
+      <div><h3>Ten a la mano</h3><div class="facts"><ul>
+        <li>Número a 10 dígitos, sin espacios equivocados.</li>
+        <li>Compañía correcta: Telcel o BAIT.</li>
+        <li>Monto exacto o nombre del paquete que buscas.</li>
+      </ul></div></div>
+    </div>
+  </section>
+
+  <!-- DIGITALES -->
+  <section class="section" id="digitales">
+    <div class="sec-head"><div class="sec-head-left"><div class="icon">🎮</div><div><h2>Servicios digitales</h2><p class="tagline">Canva Pro, Game Pass, ChatGPT y otros servicios digitales del catálogo, activados sin que batalles con el proceso.</p></div></div><span class="badge">Activación guiada</span></div>
+    <div class="sec-grid">
+      <div><h3>Cómo funciona</h3><ol class="how">
+        <li><span><b>Dinos qué servicio quieres</b> y para qué lo vas a usar, si no sabes cuál versión te conviene.</span></li>
+        <li><span><b>Confirmamos disponibilidad, duración y total</b> por WhatsApp.</span></li>
+        <li><span><b>Pagas por SPEI.</b></span></li>
+        <li><span><b>Recibes la activación o invitación</b> y te guiamos hasta que ya lo estés usando.</span></li>
+      </ol></div>
+      <div><h3>Ejemplos del catálogo</h3><div class="facts"><ul>
+        <li><b>Canva Pro</b> para diseños, tareas y negocios.</li>
+        <li><b>Game Pass</b> para jugar sin comprar cada título por separado.</li>
+        <li><b>ChatGPT</b> y otras herramientas digitales según disponibilidad.</li>
+        <li>Si buscas otro servicio, pregúntanos: el catálogo se revisa por WhatsApp.</li>
+      </ul></div></div>
+    </div>
+  </section>
+
+  <!-- RIFAS -->
+  <section class="section" id="rifas">
+    <div class="sec-head"><div class="sec-head-left"><div class="icon">🎟️</div><div><h2>Rifas y sorteos</h2><p class="tagline">Por ahora es una línea en preparación. Todavía no hay venta de boletos de una rifa activa — cuando se anuncie una, aquí y en los canales de Dandy $hop se publicará el premio, el costo y la fecha.</p></div></div><span class="badge">Próximamente</span></div>
+    <div class="sec-grid">
+      <div><h3>Cómo funcionará cuando se anuncie</h3><ol class="how">
+        <li><span><b>Se anunciará la rifa</b> con premio, costo por número y fecha del sorteo, todo junto.</span></li>
+        <li><span><b>Se publicará la lista de números</b> y ahí sí podrás pedir el tuyo por WhatsApp.</span></li>
+        <li><span><b>Tu participación quedará registrada</b> solo con la confirmación que se indique en ese anuncio.</span></li>
+        <li><span><b>El resultado se publicará</b> en los canales de Dandy $hop en la fecha anunciada.</span></li>
+      </ol></div>
+      <div><h3>Por ahora</h3><div class="facts"><ul>
+        <li>No apartes ni pagues por una rifa que no haya sido anunciada oficialmente.</li>
+        <li>Si ves un anuncio, revisa que traiga premio, costo y fecha: sin esos tres datos, no es una rifa activa.</li>
+        <li>Pregunta por WhatsApp si quieres que te avisemos cuando abra la primera.</li>
+      </ul></div></div>
+    </div>
+  </section>
+
+  <!-- VIAJES -->
+  <section class="section" id="viajes">
+    <div class="sec-head"><div class="sec-head-left"><div class="icon">✈️</div><div><h2>Viajes, parques y seguros — cotización</h2><p class="tagline">Esta línea funciona distinto: no es compra inmediata, es cotización. Primero se revisa tu caso y te pasamos opciones y precio.</p></div></div><span class="badge">Solo cotización</span></div>
+    <div class="sec-grid">
+      <div><h3>Cómo funciona</h3><ol class="how">
+        <li><span><b>Manda qué necesitas:</b> destino o parque, fechas aproximadas y cuántas personas van.</span></li>
+        <li><span><b>Se cotiza tu caso</b> y te pasamos la propuesta con el total.</span></li>
+        <li><span><b>Tú decides si te conviene.</b> Sin compromiso por cotizar.</span></li>
+        <li><span><b>Si aceptas,</b> te confirmamos los siguientes pasos y forma de pago de esa cotización en específico.</span></li>
+      </ol></div>
+      <div><h3>Para cotizar más rápido, manda</h3><div class="facts"><ul>
+        <li>Destino o nombre del parque / tipo de seguro.</li>
+        <li>Fechas tentativas y número de personas.</li>
+        <li>Si es para niños, edades aproximadas.</li>
+      </ul></div></div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Dudas que siempre preguntan</h2>
+    <div class="faq-grid">
+      <div class="faq-item"><strong>¿Por qué todo dice “consultar disponibilidad”?</strong><p>Porque precios y existencias cambian. Confirmar primero por WhatsApp evita que pagues por algo que ya se agotó o que cambió de precio.</p></div>
+      <div class="faq-item"><strong>¿Cuánto tarda lo digital?</strong><p>Streaming, recargas y servicios digitales se entregan en minutos ya que se confirma tu pago, según disponibilidad del momento.</p></div>
+      <div class="faq-item"><strong>¿A qué cuenta pago?</strong><p>Solo a la cuenta oficial a nombre de Daniel Guerra, CLABE 646180401645481161, y solo después de que te confirmen tu total por WhatsApp o Telegram @DANDY2777 y @dandybackup.</p></div>
+      <div class="faq-item"><strong>¿Puedo combinar servicios?</strong><p>Sí. En streaming, los combos de 2 o 3 plataformas tienen hasta 20% de descuento. Para otras combinaciones, pregúntanos por WhatsApp y te cotizamos el paquete.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <h2>¿Ya sabes qué línea quieres?</h2>
+    <p>Escríbenos con el nombre del servicio y te confirmamos disponibilidad y precio en el momento. Sin compromiso por preguntar.</p>
+    <div class="links">
+      <a href="https://blksp.github.io/dandyshop/" target="_blank" rel="noopener">Catálogo Dandy $hop ↗</a>
+      <a href="https://blksp.github.io/dandyshopedp" target="_blank" rel="noopener">Catálogo de perfumes ↗</a>
+      <a href="#smartfit">Empezar por SmartFit ↑</a>
+    </div>
+    <p style="margin-top:14px;font-size:13px;opacity:.75">Canales de venta: WhatsApp y Telegram @DANDY2777 y @dandybackup · Pago por SPEI a la cuenta oficial a nombre de Daniel Guerra, CLABE 646180401645481161.</p>
+  </footer>
+  <p class="small">Precios y disponibilidad mostrados como referencia — el total final siempre se confirma por WhatsApp antes de pagar.</p>
+</main></div>
+</body>
+</html>
